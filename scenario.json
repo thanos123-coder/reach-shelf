@@ -1,0 +1,69 @@
+{
+  "title": "Clear five more centimetres",
+  "note": "Increase the middle shelf to 35 cm. The 20 cm bin and 15 cm jug both fit there, eliminating the weekly reach to the top shelf.",
+  "input": {
+    "shelves": [
+      {
+        "shelf": "Mid",
+        "zone": "middle",
+        "width": 35
+      },
+      {
+        "shelf": "Top",
+        "zone": "high",
+        "width": 15
+      }
+    ],
+    "supplies": [
+      {
+        "item": "Cereal bin",
+        "width": 20
+      },
+      {
+        "item": "Spare jug",
+        "width": 15
+      }
+    ],
+    "visits": [
+      {
+        "item": "Cereal bin",
+        "person": "Pat",
+        "uses": 7,
+        "preferred": "middle"
+      },
+      {
+        "item": "Cereal bin",
+        "person": "Jo",
+        "uses": 7,
+        "preferred": "middle|low"
+      },
+      {
+        "item": "Spare jug",
+        "person": "Jo",
+        "uses": 1,
+        "preferred": "middle"
+      }
+    ]
+  },
+  "table": "placements",
+  "expected": [
+    {
+      "item": "Cereal bin",
+      "shelf": "Mid",
+      "zone": "middle",
+      "weekly": 14,
+      "usageKnown": true,
+      "outsidePreference": 0,
+      "width": 20
+    },
+    {
+      "item": "Spare jug",
+      "shelf": "Mid",
+      "zone": "middle",
+      "weekly": 1,
+      "usageKnown": true,
+      "outsidePreference": 0,
+      "width": 15
+    }
+  ]
+}

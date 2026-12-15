@@ -1,0 +1,44 @@
+{
+  "shelves": [
+    {
+      "shelf": "Mid",
+      "zone": "middle",
+      "width": 30
+    },
+    {
+      "shelf": "Top",
+      "zone": "high",
+      "width": 15
+    }
+  ],
+  "supplies": [
+    {
+      "item": "Cereal bin",
+      "width": 20
+    },
+    {
+      "item": "Spare jug",
+      "width": 15
+    }
+  ],
+  "visits": [
+    {
+      "item": "Cereal bin",
+      "person": "Pat",
+      "uses": 7,
+      "preferred": "middle"
+    },
+    {
+      "item": "Cereal bin",
+      "person": "Jo",
+      "uses": 7,
+      "preferred": "middle|low"
+    },
+    {
+      "item": "Spare jug",
+      "person": "Jo",
+      "uses": 1,
+      "preferred": "middle"
+    }
+  ]
+}

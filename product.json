@@ -1,0 +1,34 @@
+{
+  "name": "Reach Shelf",
+  "slug": "reach-shelf",
+  "job": "Allocate household supplies to shelves using each person’s preferred access zones, shelf space and frequency of use.",
+  "category": "Household logistics",
+  "color": "#116653",
+  "tint": "#e1f3eb",
+  "story": "Pat reorganizes a shared cupboard. Both housemates prefer the middle shelf, which has 30 cm free. A cereal bin used 14 times weekly needs 20 cm and a spare jug needs 15. Pat wants to reserve the convenient space for the frequent reach.",
+  "tables": {
+    "shelves": "Give each shelf a unique shelf code, a zone label and available width in centimetres.",
+    "supplies": "Enter a unique item and its positive width in centimetres. Treat a group kept together as one item.",
+    "visits": "Each row links item to person, positive weekly uses and preferred, a pipe-separated list of zones that person likes."
+  },
+  "method": "Consider items by decreasing weekly use, then wider first and item name. Among shelves with enough space, prefer the fewest weekly reaches outside preferred zones. Break ties by the least width left and shelf name. Deduct width immediately. Flag items that cannot fit. This greedy pass never moves earlier choices.",
+  "handoff": "Check placements with each user. Use shelvesLeft for spare centimetres and exceptions for inconvenient reaches or unplaced supplies. Change a preferred zone or regroup items and compare the exceptions.",
+  "limits": "The model assumes suitable shelves and one row of items. Depth, weight and actual access need separate checks. A different arrangement may fit more.",
+  "checks": "The cereal bin leaves 10 cm on the middle shelf. A 15 cm jug fits exactly on a second 15 cm shelf. With no alternative it remains unplaced.",
+  "pilot": "Try the plan for one cupboard. Tally inconvenient reaches for a week before and after the change.",
+  "review": {
+    "change": "Every suggested shelf move shows how many weekly visits each person makes outside their preferred zones before and after the move.",
+    "guide": "Look up moveItem and unplaced in accessChanges. Add the changes for both items per person before deciding whether the move works for everyone.",
+    "test": "A bin move adds seven outside visits for Pat and saves six for Jo. Two rescues using the same move share one set of visit rows.",
+    "limit": "An unplaced item has no previous shelf. Its new outside visits count in full, and items without recorded users have no individual rows."
+  },
+  "upgrade": {
+    "table": "rescues",
+    "title": "Free space with one move",
+    "guide": "For each unplaced supply, check which item could move and where to put it. A positive knownOutsideChange means more weekly visits outside preferred zones. Verify any missing usage before deciding.",
+    "example": "Set Mid to 20 cm, Top to 10 cm, the cereal bin to 10 cm and the jug to 20 cm. Moving the bin to Top fits both items and adds 14 visits outside preferred zones.",
+    "change": "Unplaced supplies now get one-move rearrangement options with the change in known weekly access and free width.",
+    "limit": "Each rescue is independent and prefers options with known usage. It cannot find multi-step swaps."
+  },
+  "tip": "Record who reaches for each item and how often. A missing visit history puts the item last in the ranking and leaves its reach cost unknown."
+}
